@@ -1,0 +1,159 @@
+.movie-card {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .rank-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .poster-container {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    background: #f0f0f0;
+
+    .poster {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .movie-info {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    .title {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 0 0 0.75rem 0;
+      line-height: 1.3;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+
+      .stars {
+        display: flex;
+        gap: 2px;
+
+        .star {
+          font-size: 1rem;
+
+          &.filled {
+            color: #f39c12;
+          }
+
+          &.empty {
+            color: #ddd;
+          }
+        }
+      }
+
+      .rating-value {
+        font-weight: bold;
+        color: #34495e;
+        font-size: 1.1rem;
+      }
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #7f8c8d;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+
+      .separator {
+        color: #bdc3c7;
+      }
+    }
+
+    .genres {
+      font-size: 0.9rem;
+      color: #3498db;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .overview {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      flex: 1;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+    }
+
+    .credits {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 1rem;
+
+      strong {
+        color: #2c3e50;
+      }
+    }
+
+    .match-score {
+      margin-top: auto;
+
+      .match-bar {
+        width: 100%;
+        height: 8px;
+        background: #ecf0f1;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+
+        .match-fill {
+          height: 100%;
+          background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+          transition: width 0.3s;
+        }
+      }
+
+      .match-text {
+        font-size: 0.85rem;
+        color: #7f8c8d;
+        font-weight: 600;
+      }
+    }
+  }
+}

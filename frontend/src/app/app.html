@@ -1,0 +1,32 @@
+<div class="app-container">
+  <header class="app-header">
+    <div class="header-content">
+      <h1>🎬 Film Recommender System</h1>
+      <p class="subtitle">Scopri il film perfetto per la tua serata</p>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="search-section">
+      <app-recommendation-form
+        (searchRecommendations)="onSearchRecommendations($event)">
+      </app-recommendation-form>
+    </section>
+
+    <section id="results-section" class="results-section">
+      <div class="error-message" *ngIf="error">
+        <p>{{ error }}</p>
+      </div>
+
+      <app-movie-list
+        [movies]="movies"
+        [loading]="loading"
+        [totalFound]="totalFound">
+      </app-movie-list>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Powered by TMDB Dataset | Built with Angular & FastAPI</p>
+  </footer>
+</div>

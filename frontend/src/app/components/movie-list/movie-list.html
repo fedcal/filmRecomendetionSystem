@@ -1,0 +1,32 @@
+<div class="movie-list">
+  <div class="list-header" *ngIf="movies.length > 0">
+    <h2>🎯 I Tuoi Film Raccomandati</h2>
+    <p *ngIf="totalFound > movies.length">
+      Mostrando i migliori {{ movies.length }} film su {{ totalFound }} trovati
+    </p>
+    <p *ngIf="totalFound === movies.length">
+      Trovati {{ totalFound }} film perfetti per te
+    </p>
+  </div>
+
+  <div class="loading-spinner" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Cerco i film perfetti per te...</p>
+  </div>
+
+  <div class="movies-grid" *ngIf="!loading && movies.length > 0">
+    <app-movie-card
+      *ngFor="let movie of movies; let i = index"
+      [movie]="movie"
+      [rank]="i + 1">
+    </app-movie-card>
+  </div>
+
+  <div class="no-results" *ngIf="!loading && movies.length === 0">
+    <div class="empty-state">
+      <span class="icon">🎬</span>
+      <h3>Nessun film trovato</h3>
+      <p>Prova a modificare i tuoi filtri di ricerca</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<div class="movie-card">
+  <div class="rank-badge">
+    {{ rank }}
+  </div>
+
+  <div class="poster-container">
+    <img [src]="getPosterUrl()" [alt]="movie.title" class="poster">
+  </div>
+
+  <div class="movie-info">
+    <h3 class="title">{{ movie.title }}</h3>
+
+    <div class="rating">
+      <span class="stars">
+        <span *ngFor="let star of getRatingStars()" class="star filled">⭐</span>
+        <span *ngFor="let star of getEmptyStars()" class="star empty">☆</span>
+      </span>
+      <span class="rating-value">
+        {{ movie.imdbRating || movie.voteAverage | number:'1.1-1' }}
+      </span>
+    </div>
+
+    <div class="meta">
+      <span class="year">{{ movie.releaseDate | date:'yyyy' }}</span>
+      <span class="separator">•</span>
+      <span class="runtime">{{ getRuntimeDisplay() }}</span>
+    </div>
+
+    <div class="genres">
+      {{ movie.genres }}
+    </div>
+
+    <p class="overview">
+      {{ movie.overview }}
+    </p>
+
+    <div class="credits" *ngIf="movie.director">
+      <strong>Regia:</strong> {{ movie.director }}
+    </div>
+
+    <div class="match-score">
+      <div class="match-bar">
+        <div class="match-fill" [style.width.%]="movie.score * 100"></div>
+      </div>
+      <span class="match-text">{{ movie.score * 100 | number:'1.0-0' }}% Match</span>
+    </div>
+  </div>
+</div>

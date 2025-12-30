@@ -1,0 +1,129 @@
+<div class="recommendation-form">
+  <div class="form-header">
+    <h2>🎬 Trova il Film Perfetto</h2>
+    <p>Rispondi alle domande per ricevere raccomandazioni personalizzate</p>
+  </div>
+
+  <form (ngSubmit)="onSubmit()">
+    <!-- Numero di Persone -->
+    <div class="form-group">
+      <label for="numPeople">
+        <span class="icon">👥</span>
+        Quante persone guarderanno il film?
+      </label>
+      <div class="number-selector">
+        <button type="button" (click)="numPeople = numPeople > 1 ? numPeople - 1 : 1" class="btn-number">-</button>
+        <input
+          type="number"
+          id="numPeople"
+          [(ngModel)]="numPeople"
+          name="numPeople"
+          min="1"
+          max="20"
+          readonly>
+        <button type="button" (click)="numPeople = numPeople < 20 ? numPeople + 1 : 20" class="btn-number">+</button>
+      </div>
+    </div>
+
+    <!-- Tipo di Serata -->
+    <div class="form-group">
+      <label>
+        <span class="icon">🌙</span>
+        Che tipo di serata vuoi trascorrere?
+      </label>
+      <div class="evening-types-grid">
+        <div
+          *ngFor="let type of eveningTypes"
+          class="evening-type-card"
+          [class.selected]="selectedEveningType === type.value"
+          (click)="selectedEveningType = type.value">
+          <h3>{{ type.label }}</h3>
+          <p>{{ type.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Generi Preferiti -->
+    <div class="form-group">
+      <label>
+        <span class="icon">🎭</span>
+        Quali generi ti piacciono?
+        <span class="selected-count" *ngIf="selectedGenres.length > 0">
+          ({{ selectedGenres.length }} selezionati)
+        </span>
+      </label>
+      <div class="genres-grid">
+        <button
+          type="button"
+          *ngFor="let genre of availableGenres"
+          class="genre-chip"
+          [class.selected]="isGenreSelected(genre)"
+          (click)="toggleGenre(genre)">
+          {{ genre }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Filtri Avanzati -->
+    <div class="advanced-filters">
+      <button type="button" class="btn-toggle-filters" (click)="toggleAdvancedFilters()">
+        {{ showAdvancedFilters ? '▼' : '▶' }} Filtri Avanzati
+      </button>
+
+      <div class="filters-content" *ngIf="showAdvancedFilters">
+        <!-- Rating Minimo -->
+        <div class="filter-item">
+          <label for="minRating">
+            ⭐ Rating Minimo: {{ minRating }}
+          </label>
+          <input
+            type="range"
+            id="minRating"
+            [(ngModel)]="minRating"
+            name="minRating"
+            min="0"
+            max="10"
+            step="0.5"
+            class="slider">
+        </div>
+
+        <!-- Anno Minimo -->
+        <div class="filter-item">
+          <label for="minYear">
+            📅 Anno Minimo: {{ minYear }}
+          </label>
+          <input
+            type="range"
+            id="minYear"
+            [(ngModel)]="minYear"
+            name="minYear"
+            min="1950"
+            max="2025"
+            step="1"
+            class="slider">
+        </div>
+
+        <!-- Durata Massima -->
+        <div class="filter-item">
+          <label for="maxRuntime">
+            ⏱️ Durata Massima: {{ maxRuntime }} minuti
+          </label>
+          <input
+            type="range"
+            id="maxRuntime"
+            [(ngModel)]="maxRuntime"
+            name="maxRuntime"
+            min="60"
+            max="240"
+            step="10"
+            class="slider">
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn-submit">
+      🔍 Trova Film
+    </button>
+  </form>
+</div>
